@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>German Sizzlers | Motherwell's Finest Takeaway</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="ring"></div>
+
+<!-- STATUS BANNER -->
+<div id="status-banner"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div id="lottie-container" style="width:200px;height:200px;margin:0 auto;"></div>
+  <div class="ld-logo">GERMAN SIZZLERS</div>
+  <div class="ld-sub">Motherwell · Scotland · ML5 4QR</div>
+</div>
+
+<!-- CLOSED OVERLAY -->
+<div class="closed-overlay" id="closed-overlay">
+  <i class="fas fa-circle" style="color:#e74c3c;font-size:10px;"></i> <span>We're currently closed. Open daily from 3:00 PM</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="return showPage('home')">German<span>Sizzlers</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="return showPage('home')">Home</a></li>
+    <li><a href="#" onclick="return showPage('menu')">Menu</a></li>
+    <li><a href="#" onclick="return showPage('about')">About</a></li>
+    <li><a href="#" onclick="return showPage('testimonials')">Reviews</a></li>
+    <li>
+      <div class="nav-soc">
+        <a href="https://instagram.com/germansizzlers" target="_blank" class="soc-icon" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://facebook.com/germansizzlers" target="_blank" class="soc-icon" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://x.com/germansizzlers" target="_blank" class="soc-icon" title="X (Twitter)">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.735-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </li>
+    <li><button class="cart-btn" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></button></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar">
+  <div class="cart-head">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-upsell" id="cart-upsell">
+      🍟 Add <strong>Loaded Fries</strong> for just £3.50 — customer favourite!
+    </div>
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cart-sub">£0.00</span></div>
+    <div class="cart-subtotal"><span>Delivery</span><span id="cart-del">—</span></div>
+    <div class="cart-subtotal total"><span>Total</span><span id="cart-tot">£0.00</span></div>
+    <div class="cart-min-warn" id="cart-min-warn">Minimum order £15.00 for delivery</div>
+    <button class="btn-checkout" id="btn-checkout" onclick="goCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- MODIFIER MODAL -->
+<div id="mod-modal">
+  <div class="mod-bg" onclick="closeModal()"></div>
+  <div class="mod-box">
+    <h2 class="mod-title" id="mod-title"></h2>
+    <p class="mod-desc" id="mod-desc"></p>
+    <div id="mod-options"></div>
+    <div class="mod-footer">
+      <button class="mod-cancel" onclick="closeModal()">Cancel</button>
+      <button class="mod-add" onclick="confirmAddToCart()">Add to Order — <span id="mod-price"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="home" class="page active">
+<section class="hero">
+  <div id="h-slide-0" class="hero-slide active" style="background-image:url('images/hero/slide1.webp')"></div>
+  <div id="h-slide-1" class="hero-slide" style="background-image:url('images/hero/slide2.webp')"></div>
+  <div id="h-slide-2" class="hero-slide" style="background-image:url('images/hero/slide3.webp')"></div>
+  <div class="h-overlay"></div>
+  <div class="hero-content">
+    <div class="h-eyebrow">Motherwell, Scotland · ML5 4QR</div>
+    <h1 class="hero-title">Sizzle. Savour.<br><em>Satisfy.</em></h1>
+    <p class="hero-desc">German Sizzlers — Motherwell's favourite takeaway. Authentic kebabs, handmade pizzas, and legendary loaded fries. Open every day from 3 PM.</p>
+    <div class="hero-ctas">
+      <button class="btn-p" onclick="showPage('menu')">Order Now</button>
+      <button class="btn-g" onclick="showPage('menu')">View Menu <svg width="18" height="8" viewBox="0 0 20 8" fill="none"><path d="M0 4H18M15 1L18 4L15 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="hero-dots">
+    <div class="h-dot active"></div><div class="h-dot"></div><div class="h-dot"></div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- OFFER CAROUSEL -->
+<section class="offers-section">
+  <div class="sec-label">Current Deals</div>
+  <h2 class="sec-title">Discounts & Offers</h2>
+  <p class="sec-sub">Grab our best deals — updated regularly, exclusively online.</p>
+  <div class="offer-carousel">
+    <div class="offer-track" id="offer-track">
+      <div class="offer-card">
+        <div class="offer-top">
+          <div>
+            <div class="offer-badge"><i class="fas fa-fire" style="margin-right:6px;"></i> Live Offer</div>
+            <h3 class="offer-name" style="margin-top:14px">Spend & Save Big</h3>
+            <p class="offer-detail">Order over £20 and get 20% off your entire bill. Excludes Deals. Valid for both collection and delivery. Don't miss out!</p>
+          </div>
+          <div class="offer-pct">20%<br><span style="font-size:.4em;color:var(--cream)">OFF</span></div>
+        </div>
+        <div class="offer-cta"><button class="btn-p" onclick="showPage('menu')">Claim This Offer</button></div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-top">
+          <div>
+            <div class="offer-badge"><i class="fas fa-truck" style="margin-right:6px;"></i> Free Delivery</div>
+            <h3 class="offer-name" style="margin-top:14px">Free Delivery — ML5</h3>
+            <p class="offer-detail">Live in the ML5 area? Enjoy FREE delivery on all orders. Just enter your postcode at checkout and we'll bring the sizzle to your door.</p>
+          </div>
+          <div class="offer-pct" style="font-size:clamp(2.5rem,5vw,4rem)">FREE<br><span style="font-size:.35em;color:var(--cream)">DELIVERY</span></div>
+        </div>
+        <div class="offer-cta"><button class="btn-p" onclick="showPage('menu')">Order Now</button></div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-top">
+          <div>
+            <div class="offer-badge"><i class="fas fa-users" style="margin-right:6px;"></i> Family Deal</div>
+            <h3 class="offer-name" style="margin-top:14px">Deals Section</h3>
+            <p class="offer-detail">Check out our curated Deals section — bundled meals at incredible prices. Perfect for families, groups, and hungry students!</p>
+          </div>
+          <div class="offer-pct" style="font-size:clamp(2.5rem,5vw,4rem)">💰<br><span style="font-size:.35em;color:var(--cream)">BUNDLES</span></div>
+        </div>
+        <div class="offer-cta"><button class="btn-p" onclick="showPage('menu')">See All Deals</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="offer-nav">
+    <div class="o-dot active" onclick="goOffer(0)"></div>
+    <div class="o-dot" onclick="goOffer(1)"></div>
+    <div class="o-dot" onclick="goOffer(2)"></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-sec">
+  <div>
+    <div class="sec-label">Find Us</div>
+    <h2 class="sec-title">Visit Us in Motherwell</h2>
+    <p class="sec-sub" style="margin-bottom:44px">Pop in for collection or order for delivery — we're ready every day from 3 PM.</p>
+    <div class="loc-item"><div class="loc-icon"><i class="fas fa-map-pin"></i></div><div class="loc-text"><h4>Address</h4><p>155 Calder Street<br>Motherwell, ML5 4QR, Scotland</p></div></div>
+    <div class="loc-item"><div class="loc-icon"><i class="fas fa-clock"></i></div><div class="loc-text"><h4>Opening Hours</h4><p>Monday – Saturday: 3:00 PM – Midnight<br>Sunday: 3:00 PM – 11:50 PM</p></div></div>
+    <div class="loc-item"><div class="loc-icon"><i class="fas fa-phone-alt"></i></div><div class="loc-text"><h4>Phone</h4><p>01236 379193</p></div></div>
+    <div class="loc-item"><div class="loc-icon"><i class="fas fa-motorcycle"></i></div><div class="loc-text"><h4>Delivery Zones</h4><p>Within 5 miles · Free up to 2 mi · £2 up to 4 mi · £3.50 up to 5 mi<br>Min. order £15</p></div></div>
+  </div>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2240.0!2d-3.9907!3d55.7868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4888614ba3f5a3e7%3A0xa0a0e3!2s155+Calder+Street%2C+Motherwell+ML5+4QR!5e0!3m2!1sen!2suk!4v1620000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-brand">
+    <span class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gold);letter-spacing:.04em">German<span style="color:var(--cream)">Sizzlers</span></span>
+    <p>Motherwell's favourite takeaway since day one. Kebabs, pizzas, loaded fries and more — freshly made every day.</p>
+    <div class="ft-soc">
+      <a href="https://instagram.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="https://facebook.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="14" height="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://x.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.735-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    </div>
+  </div>
+  <div class="ft-col"><h4>Quick Links</h4><ul>
+    <li onclick="showPage('home')">Home</li><li onclick="showPage('menu')">Menu</li>
+    <li onclick="showPage('about')">About Us</li><li onclick="showPage('testimonials')">Reviews</li>
+    <li onclick="showPage('tracking')">Track Order</li>
+  </ul></div>
+  <div class="ft-col"><h4>Contact</h4><ul>
+    <li>155 Calder Street</li><li>Motherwell, ML5 4QR</li>
+    <li>01236 379193</li><li><a href="mailto:info@germansizzlers.com">info@germansizzlers.com</a></li>
+  </ul></div>
+  <div class="ft-col"><h4>Hours</h4><ul>
+    <li>Mon–Sat: 3PM–Midnight</li><li>Sunday: 3PM–11:50PM</li>
+    <li style="margin-top:12px;color:var(--gold)" id="ft-status"></li>
+  </ul></div>
+</footer>
+<div class="ft-bot"><div>© 2025 German Sizzlers. All rights reserved.</div><div>Built with ❤️ by <span>Zanvora Digital Agency</span></div></div>
+</div><!-- end home -->
+
+<!-- ============ MENU PAGE ============ -->
+<div id="menu" class="page pt-100">
+<div class="menu-header">
+  <div class="sec-label" style="justify-content:center">Explore</div>
+  <h1 class="big">Our Menu</h1>
+  <p style="font-size:.88rem;color:var(--tdim);font-weight:300">Hover any item to see details — click to add to your order</p>
+</div>
+<div class="menu-tabs">
+  <button class="m-tab active" onclick="switchTab(this,'kebabs')">Kebabs</button>
+  <button class="m-tab" onclick="switchTab(this,'kebab-box')">Kebab Box</button>
+  <button class="m-tab" onclick="switchTab(this,'wraps')">Hoagie & Wraps</button>
+  <button class="m-tab" onclick="switchTab(this,'hotdogs')">Hot Dogs</button>
+  <button class="m-tab" onclick="switchTab(this,'pizzas')">Pizzas</button>
+  <button class="m-tab" onclick="switchTab(this,'calzones')">Calzones</button>
+  <button class="m-tab" onclick="switchTab(this,'loaded')">Loaded Fries</button>
+  <button class="m-tab" onclick="switchTab(this,'kids')">Kids Meals</button>
+  <button class="m-tab" onclick="switchTab(this,'desserts')">Desserts</button>
+  <button class="m-tab" onclick="switchTab(this,'drinks')">Drinks</button>
+</div>
+
+<div class="menu-section active" id="kebabs">
+  <div class="menu-grid" id="kebabs-grid"></div>
+</div>
+<div class="menu-section" id="kebab-box">
+  <div class="menu-grid" id="kebab-box-grid"></div>
+</div>
+<div class="menu-section" id="wraps">
+  <div class="menu-grid" id="wraps-grid"></div>
+</div>
+<div class="menu-section" id="hotdogs">
+  <div class="menu-grid" id="hotdogs-grid"></div>
+</div>
+<div class="menu-section" id="pizzas">
+  <div class="menu-grid" id="pizzas-grid"></div>
+</div>
+<div class="menu-section" id="calzones">
+  <div class="menu-grid" id="calzones-grid"></div>
+</div>
+<div class="menu-section" id="loaded">
+  <div class="menu-grid" id="loaded-grid"></div>
+</div>
+<div class="menu-section" id="kids">
+  <div class="menu-grid" id="kids-grid"></div>
+</div>
+<div class="menu-section" id="desserts">
+  <div class="menu-grid" id="desserts-grid"></div>
+</div>
+<div class="menu-section" id="drinks">
+  <div class="menu-grid" id="drinks-grid"></div>
+</div>
+
+<footer>
+  <div class="ft-brand">
+    <span class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gold)">German<span style="color:var(--cream)">Sizzlers</span></span>
+    <p>155 Calder Street, Motherwell, ML5 4QR<br>01236 379193</p>
+    <div class="ft-soc">
+      <a href="https://instagram.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="https://facebook.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://x.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.735-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    </div>
+  </div>
+  <div class="ft-col"><h4>Menu</h4><ul>
+    <li onclick="switchTab(document.querySelector('.m-tab'),'kebabs')">Kebabs</li>
+    <li onclick="switchTab(document.querySelectorAll('.m-tab')[4],'pizzas')">Pizzas</li>
+    <li onclick="switchTab(document.querySelectorAll('.m-tab')[8],'desserts')">Desserts</li>
+    <li onclick="switchTab(document.querySelectorAll('.m-tab')[9],'drinks')">Drinks</li>
+  </ul></div>
+  <div class="ft-col"><h4>Visit</h4><ul>
+    <li>155 Calder Street</li><li>Motherwell ML5 4QR</li><li>01236 379193</li>
+  </ul></div>
+  <div class="ft-col"><h4>Social</h4><ul>
+    <li><a href="https://instagram.com/germansizzlers" target="_blank">Instagram</a></li>
+    <li><a href="https://facebook.com/germansizzlers" target="_blank">Facebook</a></li>
+    <li><a href="https://x.com/germansizzlers" target="_blank">X (Twitter)</a></li>
+  </ul></div>
+</footer>
+<div class="ft-bot"><div>© 2025 German Sizzlers. All rights reserved.</div><div>Built with by <span>Zanvora Digital Agency</span></div></div>
+</div><!-- end menu -->
+
+<!-- ============ ABOUT PAGE ============ -->
+<div id="about" class="page pt-100">
+<div class="about-hero">
+  <div class="about-text">
+    <div class="sec-label">Our Story</div>
+    <h1 class="big" style="text-align:left;padding:0;margin-bottom:24px">A Motherwell <em style="font-style:italic;color:var(--gold)">Institution</em></h1>
+    <p>German Sizzlers has been serving the people of Motherwell with bold flavours, generous portions, and genuine hospitality. What started as a local takeaway has grown into a community staple — the place you call when you want something truly satisfying.</p>
+    <p>Every kebab is made with premium-quality German donner meat, every pizza is hand-stretched and topped with care, and every loaded fries box is packed with personality. We don't cut corners — because our customers deserve the best.</p>
+    <p>From Friday night feasts to midweek treats, German Sizzlers is Motherwell's go-to for food that hits different. Order online or call us — we've got you covered.</p>
+    <button class="btn-p" style="margin-top:20px" onclick="showPage('menu')">Order Online</button>
+  </div>
+  <div style="position:relative">
+    <div class="about-img-ph" style="background-image: url('/images/about/kitchen-team.webp');"><div class="about-accent"></div></div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-b"><div class="stat-n">⭐ 5/5</div><div class="stat-l">Customer Rating</div></div>
+  <div class="stat-b"><div class="stat-n">7</div><div class="stat-l">Days a Week</div></div>
+  <div class="stat-b"><div class="stat-n">20+</div><div class="stat-l">Menu Categories</div></div>
+</div>
+
+<!-- OWNER CARDS -->
+<div class="owners-section">
+  <div class="sec-label">Meet the Team</div>
+  <h2 class="sec-title">The People Behind the Sizzle</h2>
+  <div class="owners-grid" id="owners-grid"></div>
+</div>
+
+<!-- ORBITAL TEAM TIMELINE -->
+<div class="orbital-section">
+  <div class="sec-label">Staff Constellation</div>
+  <h2 class="sec-title">Our Kitchen Family</h2>
+  <p class="sec-sub">Click any node to learn more about our team</p>
+  <div class="orbital-container" id="orbital-container">
+    <div class="orbit-ring"></div>
+    <div class="orbital-center" style="background-image: url('/images/about/kitchen-team.webp');"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-brand">
+    <span class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gold)">German<span style="color:var(--cream)">Sizzlers</span></span>
+    <p>155 Calder Street, Motherwell, ML5 4QR</p>
+    <div class="ft-soc">
+      <a href="https://instagram.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="https://facebook.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://x.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.735-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    </div>
+  </div>
+  <div class="ft-col"><h4>Pages</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('menu')">Menu</li><li onclick="showPage('testimonials')">Reviews</li><li onclick="showPage('tracking')">Track Order</li></ul></div>
+  <div class="ft-col"><h4>Contact</h4><ul><li>155 Calder Street</li><li>Motherwell ML5 4QR</li><li>01236 379193</li></ul></div>
+  <div class="ft-col"><h4>Social</h4><ul><li><a href="https://instagram.com/germansizzlers" target="_blank">Instagram</a></li><li><a href="https://facebook.com/germansizzlers" target="_blank">Facebook</a></li><li><a href="https://x.com/germansizzlers" target="_blank">X</a></li></ul></div>
+</footer>
+<div class="ft-bot"><div>© 2025 German Sizzlers. All rights reserved.</div><div>Built by <span>Zanvora Digital Agency</span></div></div>
+</div><!-- end about -->
+
+<!-- ============ TESTIMONIALS PAGE ============ -->
+<div id="testimonials" class="page pt-100">
+<div class="testi-header">
+  <div class="sec-label" style="justify-content:center">Real Reviews</div>
+  <h1 class="big">What Customers Say</h1>
+  <p style="font-size:.88rem;color:var(--tdim);font-weight:300;margin-top:8px">All reviews are real — from real Motherwell customers 🌟</p>
+</div>
+<div class="scroll-stack">
+  <div class="stack-item" style="top:110px"><div class="testi-card"><p class="tc-text">"Delicious as always! Food was hot & delivered on time. Very nice delivery driver. Will always order from German Sizzlers — absolute quality every single time."</p><div class="tc-author"><div class="tc-avatar">👨</div><div class="tc-info"><h4>Stuart</h4><span>Motherwell · Regular Customer</span></div><div class="tc-stars" style="color:var(--gold);letter-spacing:4px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+  <div class="stack-item" style="top:128px"><div class="testi-card" style="background:linear-gradient(145deg,rgba(50,20,60,.3),rgba(44,15,18,.8))"><p class="tc-text">"The food was unreal as usual, will deffos order again. The kebab meat was so fresh and nice. The pizza was amazing. Best takeaway in Motherwell by far!"</p><div class="tc-author"><div class="tc-avatar">👩</div><div class="tc-info"><h4>Stacy</h4><span>Coatbridge · Regular Customer</span></div><div class="tc-stars" style="color:var(--gold);letter-spacing:4px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+  <div class="stack-item" style="top:146px"><div class="testi-card" style="background:linear-gradient(145deg,rgba(20,40,70,.3),rgba(44,15,18,.8))"><p class="tc-text">"Great food, value for money and very quick service. You honestly cannot go wrong with German Sizzlers. I recommend it to everyone."</p><div class="tc-author"><div class="tc-avatar">👩</div><div class="tc-info"><h4>Debbie</h4><span>Motherwell</span></div><div class="tc-stars" style="color:var(--gold);letter-spacing:4px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+  <div class="stack-item" style="top:164px"><div class="testi-card" style="background:linear-gradient(145deg,rgba(20,70,40,.3),rgba(44,15,18,.8))"><p class="tc-text">"Best donner meat pizza in Coatbridge — 5 stars! The loaded fries are incredible too. Can't stop ordering from here every week."</p><div class="tc-author"><div class="tc-avatar">👨</div><div class="tc-info"><h4>Kevin</h4><span>Coatbridge</span></div><div class="tc-stars" style="color:var(--gold);letter-spacing:4px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+  <div class="stack-item" style="top:182px"><div class="testi-card" style="background:linear-gradient(145deg,rgba(70,40,20,.3),rgba(44,15,18,.8))"><p class="tc-text">"Chicken kebab was excellent as always and the skin on fries were crispy. Still the best takeaway around by a country mile — genuinely unbeatable quality!"</p><div class="tc-author"><div class="tc-avatar">👩</div><div class="tc-info"><h4>Lisa</h4><span>Motherwell</span></div><div class="tc-stars" style="color:var(--gold);letter-spacing:4px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+  <div class="stack-item" style="top:200px"><div class="testi-card" style="background:linear-gradient(145deg,rgba(40,60,70,.3),rgba(44,15,18,.8))"><p class="tc-text">"Great food and quick delivery. Love ordering from German Sizzlers — always arrives fast and always tastes amazing. Our whole family orders every Friday!"</p><div class="tc-author"><div class="tc-avatar">👩</div><div class="tc-info"><h4>Haylay</h4><span>Motherwell</span></div><div class="tc-stars" style="color:var(--gold);letter-spacing:4px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+</div>
+<footer>
+  <div class="ft-brand"><span class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gold)">German<span style="color:var(--cream)">Sizzlers</span></span><p>155 Calder Street, Motherwell, ML5 4QR</p><div class="ft-soc"><a href="https://instagram.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a href="https://facebook.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/germansizzlers" target="_blank" class="soc-icon"><svg viewBox="0 0 24 24" fill="var(--tdim)" width="13" height="13"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.735-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div></div>
+  <div class="ft-col"><h4>Pages</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('menu')">Menu</li><li onclick="showPage('about')">About</li><li onclick="showPage('tracking')">Track Order</li></ul></div>
+  <div class="ft-col"><h4>Contact</h4><ul><li>155 Calder Street</li><li>Motherwell ML5 4QR</li><li>01236 379193</li></ul></div>
+  <div class="ft-col"><h4>Social</h4><ul><li><a href="https://instagram.com/germansizzlers" target="_blank">Instagram</a></li><li><a href="https://facebook.com/germansizzlers" target="_blank">Facebook</a></li><li><a href="https://x.com/germansizzlers" target="_blank">X</a></li></ul></div>
+</footer>
+<div class="ft-bot"><div>© 2025 German Sizzlers.</div><div>Built by <span>Zanvora Digital Agency</span></div></div>
+</div><!-- end testimonials -->
+
+<!-- ============ CHECKOUT PAGE ============ -->
+<div id="checkout" class="page pt-100">
+<div class="checkout-page">
+  <div class="page-head" style="padding:0 0 40px">
+    <div class="sec-label" style="justify-content:center">Secure Checkout</div>
+    <h1 class="big">Complete Your Order</h1>
+    <div id="co-restaurant-status"></div>
+  </div>
+  <div class="checkout-grid">
+    <div>
+      <!-- Order Type -->
+      <div class="co-section">
+        <h3>Order Type</h3>
+        <div class="co-tabs">
+          <button class="co-tab active" id="tab-delivery" onclick="setOrderType('delivery')">🛵 Delivery</button>
+          <button class="co-tab" id="tab-collection" onclick="setOrderType('collection')">🏃 Collection</button>
+        </div>
+        <div id="delivery-section">
+          <div class="form-group">
+            <label>Your Postcode</label>
+            <div class="postcode-wrap">
+              <input type="text" id="postcode-input" placeholder="e.g. ML5 4QR" oninput="this.value=this.value.toUpperCase()"/>
+              <button class="btn-check-pc" onclick="checkPostcode()">Check Zone</button>
+            </div>
+            <div class="delivery-info" id="delivery-info" style="display:none"></div>
+          </div>
+          <div class="form-group"><label>Delivery Address</label><input type="text" id="address-input" placeholder="Full delivery address"/></div>
+        </div>
+        <div id="collection-section" style="display:none">
+          <div class="delivery-info success">✅ Collect from: <strong>155 Calder Street, Motherwell, ML5 4QR</strong><br>Ready in approx. 15–20 minutes · 10% discount applied!</div>
+        </div>
+      </div>
+      <!-- Scheduled Order -->
+      <div class="co-section">
+        <h3>When?</h3>
+        <div class="co-tabs">
+          <button class="co-tab active" id="tab-asap" onclick="setOrderTiming('asap')"><i class="fas fa-bolt"></i> ASAP</button>
+          <button class="co-tab" id="tab-later" onclick="setOrderTiming('later')"><i class="fas fa-calendar-alt"></i> Schedule for Later</button>
+        </div>
+        <div id="later-section" style="display:none; margin-top:16px;">
+          <div class="form-group">
+            <label>Select Date & Time</label>
+            <input type="datetime-local" id="scheduled-time" class="form-control" style="background:rgba(44,15,18,.8); color:var(--cream); border:1px solid rgba(201,144,58,.18); padding:12px; width:100%;">
+          </div>
+          <p style="font-size:.7rem; color:var(--tdim);"><i class="fas fa-clock"></i> Orders can be scheduled only during opening hours (3 PM - 11:50 PM)</p>
+        </div>
+      </div>
+      <!-- Contact -->
+      <div class="co-section">
+        <h3>Your Details</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="John"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Smith"/></div>
+        </div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" placeholder="07700 900000"/></div>
+        <div class="form-group"><label>Email (for receipt)</label><input type="email" id="email" placeholder="john@email.com"/></div>
+        <div class="form-group"><label>Order Notes (optional)</label><textarea id="notes" placeholder="Any special instructions..." style="height:80px;resize:none"></textarea></div>
+      </div>
+      <!-- Payment -->
+      <div class="co-section">
+        <h3>Payment Method</h3>
+        <div class="pay-methods">
+          <div class="pay-method active" onclick="setPayMethod('card',this)" id="pm-card">
+            <svg viewBox="0 0 40 24" fill="none"><rect width="40" height="24" rx="4" fill="rgba(201,144,58,.15)"/><rect x="2" y="8" width="36" height="4" fill="rgba(201,144,58,.3)"/><rect x="6" y="16" width="10" height="2" rx="1" fill="rgba(201,144,58,.5)"/></svg>
+            <span>Card</span>
+          </div>
+          <div class="pay-method" onclick="setPayMethod('apple',this)" id="pm-apple">
+            <svg viewBox="0 0 40 24" fill="none"><rect width="40" height="24" rx="4" fill="rgba(201,144,58,.15)"/><text x="20" y="16" text-anchor="middle" fill="rgba(201,144,58,.7)" font-size="12"></text></svg>
+            <span>Apple Pay</span>
+          </div>
+          <div class="pay-method" onclick="setPayMethod('google',this)" id="pm-google">
+            <svg viewBox="0 0 40 24" fill="none"><rect width="40" height="24" rx="4" fill="rgba(201,144,58,.15)"/><text x="20" y="16" text-anchor="middle" fill="rgba(201,144,58,.7)" font-size="10">G Pay</text></svg>
+            <span>Google Pay</span>
+          </div>
+          <div class="pay-method" onclick="setPayMethod('cash',this)" id="pm-cash">
+            <svg viewBox="0 0 40 24" fill="none"><rect width="40" height="24" rx="4" fill="rgba(201,144,58,.15)"/><text x="20" y="16" text-anchor="middle" fill="rgba(201,144,58,.7)" font-size="11">£</text></svg>
+            <span>Cash</span>
+          </div>
+        </div>
+        <div id="card-fields" class="stripe-mock">
+          <div style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tdim);margin-bottom:10px;font-weight:700">🔒 Secured by Stripe</div>
+          <div class="slab"><svg width="20" height="12" viewBox="0 0 20 12"><rect width="20" height="12" rx="2" fill="rgba(201,144,58,.2)"/></svg> Card Number <span style="margin-left:auto;font-size:.75rem;font-family:monospace;color:var(--tdim)">•••• •••• •••• ••••</span></div>
+          <div class="row2">
+            <div class="slab">Expiry: MM / YY</div>
+            <div class="slab">CVV: •••</div>
+          </div>
+        </div>
+        <p id="cash-note" style="display:none;font-size:.82rem;color:var(--tdim);padding:14px;background:rgba(201,144,58,.06);border:1px solid rgba(201,144,58,.12);border-radius:4px;margin-bottom:16px">💰 Please have the exact amount ready. Driver will not carry change.</p>
+      </div>
+    </div>
+    <!-- ORDER SUMMARY -->
+    <div class="co-summary">
+      <div class="co-sum-title">Order Summary</div>
+      <div id="co-items-list"></div>
+      <div class="co-divider"></div>
+      <div class="co-item"><span>Subtotal</span><strong id="co-sub">£0.00</strong></div>
+      <div class="co-item" id="co-del-row"><span>Delivery</span><strong id="co-del-val">—</strong></div>
+      <div class="co-item" id="co-disc-row" style="display:none"><span id="co-disc-lbl">Discount</span><strong id="co-disc-val" style="color:#90ee90">—</strong></div>
+      <div class="co-divider"></div>
+      <div class="co-total"><span>Total</span><span id="co-total">£0.00</span></div>
+      <div style="margin:16px 0;font-size:.72rem;color:var(--tdim);text-align:center;padding:10px;background:rgba(201,144,58,.05);border-radius:4px">⏱ Est. prep time: <strong style="color:var(--cream)">20–30 mins</strong></div>
+      <div class="secure-note">🔒 Your payment is 100% secure</div>
+      <button class="btn-place" id="btn-place" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+</div>
+</div><!-- end checkout -->
+
+<!-- ============ ORDER CONFIRMATION ============ -->
+<div id="confirmation" class="page pt-100" style="text-align:center;padding:100px 8%">
+  <div style="font-size:5rem;margin-bottom:28px;color:var(--gold)"><i class="fas fa-check-circle"></i></div>
+  <h1 class="big">Order Placed!</h1>
+  <p style="font-size:1rem;color:var(--tdim);margin:16px auto 32px;max-width:500px;line-height:1.8">Your order has been received. The kitchen will start preparing your food shortly. You'll receive a confirmation to your phone.</p>
+  <div style="background:rgba(44,15,18,.7);border:1px solid rgba(201,144,58,.15);border-radius:8px;display:inline-block;padding:28px 44px;margin-bottom:32px">
+    <div style="font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Your Order ID</div>
+    <div id="conf-order-id" style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700"></div>
+    <div style="margin-top:12px;font-size:.82rem;color:var(--tdim)">Est. delivery: <strong style="color:var(--cream)">30–45 mins</strong></div>
+  </div>
+  <br>
+  <button class="btn-p" onclick="showPage('tracking')">Track My Order</button>
+  <button class="btn-g" style="margin-left:24px" onclick="showPage('home')">Back to Home</button>
+</div>
+
+<!-- ============ ORDER TRACKING ============ -->
+<div id="tracking" class="page pt-100">
+<div class="tracking-page">
+  <div class="sec-label" style="justify-content:center">Live Status</div>
+  <h1 class="big">Track Your Order</h1>
+  <p style="font-size:.88rem;color:var(--tdim);margin:10px 0 40px;line-height:1.7">Enter your order ID to see real-time status updates</p>
+  <div class="track-id-box">
+    <input type="text" id="track-input" placeholder="Enter Order ID (e.g. GS-2024-001)" style="text-transform:uppercase"/>
+    <button class="btn-p" onclick="trackOrder()">Track</button>
+  </div>
+  <div id="track-result" style="display:none">
+    <div style="margin-bottom:28px;background:rgba(44,15,18,.7);border:1px solid rgba(201,144,58,.15);border-radius:6px;padding:20px 24px">
+      <div style="font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Order</div>
+      <div id="tr-id" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700"></div>
+      <div id="tr-items" style="font-size:.82rem;color:var(--tdim);margin-top:6px"></div>
+    </div>
+    <div class="track-progress" id="track-steps"></div>
+  </div>
+</div>
+</div>
+
+<!-- ============ ADMIN PAGE ============ -->
+<div id="admin" class="page pt-100">
+<div class="admin-page">
+  <div class="sec-label">Restaurant Dashboard</div>
+  <h1 class="big" style="margin-bottom:32px">Admin Panel</h1>
+  <div id="admin-login-screen">
+    <div class="admin-login">
+      <div style="font-size:3rem;margin-bottom:20px">🔐</div>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:24px">Staff Login</h3>
+      <div class="form-group"><label>Password</label><input type="password" id="admin-pass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')adminLogin()"/></div>
+      <button class="btn-p" style="width:100%;margin-top:8px" onclick="adminLogin()">Login</button>
+      <p style="margin-top:14px;font-size:.75rem;color:var(--tdim)">Demo password: admin123</p>
+    </div>
+  </div>
+  <div id="admin-dashboard" style="display:none">
+    <div class="new-order-notif" id="new-notif">
+      🔔 <strong>New Order Received!</strong> — Check order list below
+    </div>
+    <div style="margin-bottom:24px;">
+      <button class="btn-p" onclick="toggleMenuManagement()"><i class="fas fa-utensils"></i> Manage Menu Availability</button>
+    </div>
+    <div id="menu-management-panel" style="display:none; background:rgba(44,15,18,.7); border:1px solid rgba(201,144,58,.12); border-radius:6px; padding:20px; margin-bottom:24px;">
+      <h3 style="font-family:'Playfair Display',serif; margin-bottom:16px;">Toggle Item Availability</h3>
+      <div id="menu-availability-list" style="max-height:400px; overflow-y:auto;"></div>
+    </div>
+    <div class="admin-stats">
+      <div class="as-box"><div class="as-num" id="ad-total-orders">0</div><div class="as-lbl">Total Orders Today</div></div>
+      <div class="as-box"><div class="as-num" id="ad-revenue">£0</div><div class="as-lbl">Revenue Today</div></div>
+      <div class="as-box"><div class="as-num" id="ad-pending">0</div><div class="as-lbl">Orders Pending</div></div>
+      <div class="as-box"><div class="as-num" id="ad-delivered">0</div><div class="as-lbl">Delivered</div></div>
+    </div>
+    <div class="orders-list" id="admin-orders-list">
+      <p style="color:var(--tdim);text-align:center;padding:40px">No orders yet today. Orders will appear here in real-time.</p>
+    </div>
+  </div>
+</div>
+</div><!-- end admin -->
+
+<!-- External JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.2/lottie.min.js"></script>
+<script src="js/script.js"></script>
+<audio id="notif-sound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" preload="auto"></audio>
+</body>
+</html>
